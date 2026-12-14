@@ -483,10 +483,8 @@ class write implements Runnable
     }
     @Override
     public void run() {
-          try{
-        FileOutputStream fout=new FileOutputStream("backup");
-        ObjectOutputStream oos=new ObjectOutputStream(fout);
-        oos.writeObject(hotel_ob);
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("backup"))) {
+            oos.writeObject(hotel_ob);
         }
         catch(Exception e)
         {
@@ -505,9 +503,9 @@ public class Main {
         File f = new File("backup");
         if(f.exists())
         {
-            FileInputStream fin=new FileInputStream(f);
-            ObjectInputStream ois=new ObjectInputStream(fin);
-            Hotel.hotel_ob=(holder)ois.readObject();
+            try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))) {
+                Hotel.hotel_ob=(holder)ois.readObject();
+            }
         }
         Scanner sc = new Scanner(System.in);
         int ch,ch2;
