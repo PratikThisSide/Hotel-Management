@@ -483,10 +483,8 @@ class write implements Runnable
     }
     @Override
     public void run() {
-          try{
-        FileOutputStream fout=new FileOutputStream("backup");
-        ObjectOutputStream oos=new ObjectOutputStream(fout);
-        oos.writeObject(hotel_ob);
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("backup"))) {
+            oos.writeObject(hotel_ob);
         }
         catch(Exception e)
         {
